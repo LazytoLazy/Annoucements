@@ -1,0 +1,82 @@
+# ─────────────────────────────────────────────────────────────
+#  Announcer config   (apply changes with /announce reload)
+# ─────────────────────────────────────────────────────────────
+#
+#  Everything here supports MiniMessage (<red>, <bold>, <gradient:red:gold>...)
+#  and legacy codes (&c, &l, &#ff0000).
+#
+#  Small caps helper (copy/paste letters for new types):
+#    ᴀ ʙ ᴄ ᴅ ᴇ ꜰ ɢ ʜ ɪ ᴊ ᴋ ʟ ᴍ ɴ ᴏ ᴘ ǫ ʀ s ᴛ ᴜ ᴠ ᴡ x ʏ ᴢ
+
+# ── Announcement types ───────────────────────────────────────
+# Usage in game: /announce <key> <text>
+# ADD a type    -> add a new line:  halloween: "<gold>ʜᴀʟʟᴏᴡᴇᴇɴ ᴀɴɴᴏᴜɴᴄᴇᴍᴇɴᴛ"
+# DELETE a type -> remove its line.
+# Keys must be one word (no spaces), they are not case sensitive.
+# The value is the title shown on screen AND at the top of the chat version.
+types:
+  regular: "<aqua>ᴀɴɴᴏᴜɴᴄᴇᴍᴇɴᴛ"
+  ffa: "<red>ꜰꜰᴀ ᴀɴɴᴏᴜɴᴄᴇᴍᴇɴᴛ"
+  christmas: "<gradient:red:green>ᴄʜʀɪsᴛᴍᴀs ᴀɴɴᴏᴜɴᴄᴇᴍᴇɴᴛ</gradient>"
+
+# ── On-screen title ──────────────────────────────────────────
+# Title = the type title, subtitle = the announcement text. Times are in ticks (20 = 1s).
+title:
+  enabled: true
+  fade-in: 10
+  stay: 80
+  fade-out: 20
+
+# ── Chat version ─────────────────────────────────────────────
+# Placeholders: <title> <message> <user> <separator>
+chat:
+  enabled: true
+  separator: "<dark_gray>----------------------------------------"
+  format:
+    - "<separator>"
+    - "<title>"
+    - "<message>"
+    - "<gray>-<user>"
+    - "<separator>"
+
+# ── Sound played to everyone ─────────────────────────────────
+sound:
+  enabled: true
+  name: "minecraft:block.note_block.pling"
+  volume: 1.0
+  pitch: 1.0
+
+# ── /qa  (quick announce dialog) ─────────────────────────────
+# /qa opens a dialog with one button per entry. Clicking a button broadcasts it
+# exactly like /announce would. /qa <id> sends one directly, /qa list shows the ids.
+# Entry text is admin-defined so full MiniMessage / color codes always work.
+quick-announcements:
+  dialog-title: "<gold><bold>Quick Announcements"
+  dialog-description: "<gray>Click an announcement to broadcast it to the whole server."
+  close-button: "<red>Close"
+  columns: 2
+  button-width: 150
+  # Add / delete entries freely. Each entry needs: type (from "types" above) and text.
+  # button  = label on the button (defaults to the id)
+  # tooltip = hover text (defaults to a preview of the text)
+  entries:
+    ffa-starting:
+      button: "<red>FFA Starting"
+      type: ffa
+      text: "An FFA match is starting! Type <yellow>/ffa</yellow> to join!"
+    ffa-ending:
+      button: "<red>FFA Ending"
+      type: ffa
+      text: "The FFA match is ending soon. Thanks for playing!"
+    server-restart:
+      button: "<aqua>Restart Warning"
+      type: regular
+      text: "The server will restart in <yellow>5 minutes</yellow>."
+    event-starting:
+      button: "<aqua>Event Starting"
+      type: regular
+      text: "A server event is starting now!"
+    christmas-event:
+      button: "<green>Christmas Event"
+      type: christmas
+      text: "The Christmas event is live! Merry Christmas!"
