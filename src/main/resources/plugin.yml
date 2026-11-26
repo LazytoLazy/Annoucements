@@ -1,0 +1,34 @@
+name: Announcer
+version: '1.0.0'
+main: com.example.announcer.AnnouncerPlugin
+api-version: '1.21'
+description: Typed announcements (title + chat) and a dialog-based quick announcement menu.
+
+commands:
+  announce:
+    description: Broadcast an announcement (title + chat).
+    usage: /<command> <type> <text>
+    aliases: [announcement, annouce, annoucement]
+    permission: announce.use
+  quickannounce:
+    description: Open the quick announcement dialog.
+    usage: /<command> [id|list]
+    aliases: [qa, quickannouce]
+    permission: announce.quick
+
+permissions:
+  announce.use:
+    description: Use /announce.
+    default: op
+  announce.quick:
+    description: Use /qa and its dialog.
+    default: op
+  announce.reload:
+    description: Use /announce reload.
+    default: op
+  announce.format:
+    description: Use MiniMessage tags and color codes (colors, bold, gradients...) in announcements.
+    default: true
+  announce.format.events:
+    description: Use click/hover/insertion tags in announcements (can be abused, keep staff-only).
+    default: op
